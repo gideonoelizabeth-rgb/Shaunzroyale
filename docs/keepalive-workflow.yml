@@ -1,0 +1,21 @@
+name: Keep database awake
+
+# Supabase's free plan pauses a project after about a week with no activity.
+# This pings the public API once a day so the booking site never goes down.
+on:
+  schedule:
+    - cron: "17 5 * * *"   # every day at 05:17 UTC
+  workflow_dispatch: {}     # lets you run it by hand from the Actions tab
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 -X POST \
+            "https://ggfrlttfqkhdmbfiimmf.supabase.co/rest/v1/rpc/public_events" \
+            -H "apikey: sb_publishable_2yBEIQPrapjzAQB851fAew_NngHOR0w" \
+            -H "Content-Type: application/json" -d '{}')
+          echo "Supabase responded: $code"
+          test "$code" = "200"
