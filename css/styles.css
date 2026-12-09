@@ -221,3 +221,4 @@ td .sub { color: var(--muted); font-size: .8rem; }
 .list { list-style: none; margin: 0; padding: 0; } .list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #211e15; } .list li:last-child { border: 0; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 @media print { .side, .toolbar, .mnav-btn, .demo-bar { display: none !important; } .app { display: block; } body { background: #fff; color: #000; } }
+.tag.age-tag { color: var(--gold-light); border-color: var(--gold-deep); margin-left: 6px; }

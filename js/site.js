@@ -31,7 +31,7 @@
     const label = st === 'open' ? 'Spots available' : st === 'full' ? 'Fully booked — join waitlist' : 'Cancelled';
     const time = ev.start ? fmtTime(ev.start) + (ev.end ? ' – ' + fmtTime(ev.end) : '') : '';
     return '<article class="card event"><div class="poster" style="background-image:url(\'' + esc(ev.image) + '\');background-position:' + esc(ev.imagePos || 'center') + '"><div class="date-chip"><b>' + d.getUTCDate() + '</b><span>' + mon + '</span></div></div>' +
-      '<div class="body"><span class="tag ' + st + '">' + label + '</span><h3>' + esc(ev.title) + '</h3>' +
+      '<div class="body"><div><span class="tag ' + st + '">' + label + '</span><span class="tag age-tag" title="Guests must be 18 or over">18+</span></div><h3>' + esc(ev.title) + '</h3>' +
       '<div class="meta"><span>' + fmtDate(ev.date, { year: undefined }) + '</span>' + (time ? '<span>' + time + '</span>' : '') + (ev.price ? '<span>' + esc(ev.price) + '</span>' : '') + '</div>' +
       '<p class="muted">' + esc(ev.description) + '</p>' +
       (st === 'cancelled' ? '' : '<a class="btn primary" href="/book/' + ev.id + '">' + (st === 'full' ? 'Join Waitlist' : 'Book This Event') + '</a>') + '</article>';
@@ -164,6 +164,7 @@
       '<li><span class="k" style="flex-basis:110px">Visit</span><span>General entry for you and your group. It doesn’t reserve a table.</span></li>' +
       '<li><span class="k" style="flex-basis:110px">Table</span><span>Tell us your party size and seating preference. Our team assigns the actual table, so a preference isn’t a guarantee.' + (hasMenu() ? ' See <a href="/menu">tables and packages</a>.' : '') + '</span></li>' +
       '<li><span class="k" style="flex-basis:110px">Confirmation</span><span>Submitting sends a <b>request</b>. It’s confirmed only when our team accepts it, and you’ll get an email when it is. A full night goes on the waitlist.</span></li>' +
+      '<li><span class="k" style="flex-basis:110px">Age</span><span><b>18+ only.</b> Our nights are for guests aged 18 and over. Please drink responsibly.</span></li>' +
       '<li><span class="k" style="flex-basis:110px">Deposit</span><span>' + (s.depositNote ? esc(s.depositNote) : 'No payment is taken on this site. If a deposit or minimum spend applies, we’ll tell you before confirming.') + '</span></li>' +
       (s.responseTime ? '<li><span class="k" style="flex-basis:110px">Reply</span><span>' + esc(s.responseTime) + '</span></li>' : '') +
       '</ul></details>';
@@ -288,7 +289,7 @@
       field('c_food', 'Food and drink requests', '<textarea id="c_food" maxlength="500" placeholder="Optional"></textarea>') +
       field('c_decor', 'Decoration or special setup', '<textarea id="c_decor" maxlength="500" placeholder="Optional"></textarea>') +
       field('c_notes', 'Additional notes', '<textarea id="c_notes" maxlength="500" placeholder="Optional"></textarea>') +
-      '<div class="notice">Submitting this form is an enquiry, not a booking. We’ll review availability, send you an offer, and confirm once the arrangements are agreed.</div>' +
+      '<div class="notice">Submitting this form is an enquiry, not a booking. We’ll review availability, send you an offer, and confirm once the arrangements are agreed. Guests must be 18 or over.</div>' +
       '<div class="field" id="f_c_consent"><label class="check"><input type="checkbox" id="c_consent"><span>I agree to Shaunz Royale using my details to respond to this enquiry (<a href="/info/privacy" target="_blank">privacy notice</a>). <span class="req">*</span></span></label><div class="err" id="e_c_consent" role="alert"></div></div>' +
       '<label class="check"><input type="checkbox" id="c_marketing"><span>Send me news about upcoming events and offers (optional).</span></label>' +
       '<div class="nav-btns"><span></span><button class="btn primary" type="submit" id="c_submit">Send Enquiry</button></div></form></div></div></section>';
@@ -352,7 +353,8 @@
   /* ---------- info ---------- */
   const INFO = {
     faq: ['Frequently asked questions', [
-      ['Do I need an account to book?', 'No. Enter your name and phone number and you’re done.'],
+      ['Is there an age limit?', 'Yes. Our nights are for guests aged <b>18 and over</b>. Please drink responsibly.'],
+      ['Do I need an account to book?','No. Enter your name and phone number and you’re done.'],
       ['Is my spot guaranteed once I submit?', 'No. A submitted form is a request. Your spot is confirmed only when our team accepts it and you’re told so, using the reference you received.'],
       ['Can I choose my exact table?', 'You can tell us your seating preference. Our team assigns the actual table on the night to keep things running smoothly.'],
       ['What if an event is fully booked?', 'You can join the waitlist. Waitlisted guests are not counted as confirmed, and we’ll reach out if a spot opens.'],
