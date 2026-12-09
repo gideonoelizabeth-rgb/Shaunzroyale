@@ -30,7 +30,10 @@
     const mon = d.toLocaleDateString('en-NG', { month: 'short', timeZone: 'UTC' }).toUpperCase();
     const label = st === 'open' ? 'Spots available' : st === 'full' ? 'Fully booked — join waitlist' : 'Cancelled';
     const time = ev.start ? fmtTime(ev.start) + (ev.end ? ' – ' + fmtTime(ev.end) : '') : '';
-    return '<article class="card event"><div class="poster" style="background-image:url(\'' + esc(ev.image) + '\');background-position:' + esc(ev.imagePos || 'center') + '"><div class="date-chip"><b>' + d.getUTCDate() + '</b><span>' + mon + '</span></div></div>' +
+    const poster = ev.image
+      ? '<div class="poster" style="background-image:url(\'' + esc(ev.image) + '\');background-position:' + esc(ev.imagePos || 'center') + '"><div class="date-chip"><b>' + d.getUTCDate() + '</b><span>' + mon + '</span></div></div>'
+      : '<div class="poster text"><div class="date-chip"><b>' + d.getUTCDate() + '</b><span>' + mon + '</span></div><div class="poster-title"><small>Shaunz Royale presents</small>' + esc(ev.title) + '</div></div>';
+    return '<article class="card event">' + poster +
       '<div class="body"><div><span class="tag ' + st + '">' + label + '</span><span class="tag age-tag" title="Guests must be 18 or over">18+</span></div><h3>' + esc(ev.title) + '</h3>' +
       '<div class="meta"><span>' + fmtDate(ev.date, { year: undefined }) + '</span>' + (time ? '<span>' + time + '</span>' : '') + (ev.price ? '<span>' + esc(ev.price) + '</span>' : '') + '</div>' +
       '<p class="muted">' + esc(ev.description) + '</p>' +
@@ -47,6 +50,8 @@
       '<span class="eyebrow">Akure · Lounge &amp; Nightclub</span><h1>Your next night out starts here.</h1>' +
       '<p class="lead">Discover the vibe. Bring your people. Reserve your spot.</p>' +
       '<div class="cta-row"><a class="btn primary" href="/book">Book a Visit</a><a class="btn" href="/celebrations">Plan a Celebration</a></div></div></div></section>' +
+
+      lineupSection() +
 
       '<section class="block"><div class="wrap"><div class="section-head"><div class="rule">✦</div><h2>' + (week.length ? 'This week at Shaunz Royale' : 'Coming up at Shaunz Royale') + '</h2><p>' + (week.length ? 'What’s on over the next seven days. Pick a night and reserve your spot.' : 'The next nights at Shaunz Royale. Pick one and reserve your spot.') + '</p></div>' +
       (evs.length ? '<div class="grid cols-3">' + evs.map(eventCard).join('') + '</div><p style="margin-top:22px"><a class="btn" href="/events">See all events</a></p>'
@@ -72,6 +77,22 @@
 
       '<section class="block"><div class="wrap"><div class="section-head"><div class="rule">✦</div><h2>Find us</h2></div>' + findUs() + '</div></section>';
   };
+
+  /* Special nights (events flagged "special" in the dashboard), shown right under the hero so visitors see the line-up first. */
+  function lineupSection() {
+    const s = S(), sp = SR.bookableEvents().filter((e) => e.special).slice(0, 12);
+    if (!sp.length) return '';
+    const rows = sp.map((e) => {
+      const d = new Date(e.date + 'T12:00:00Z'), st = SR.eventState(e);
+      return '<li><a class="lineup-row" href="/book/' + e.id + '"><span class="lineup-date"><b>' + d.getUTCDate() + '</b>' + d.toLocaleDateString('en-NG', { month: 'short', timeZone: 'UTC' }).toUpperCase() + '</span>' +
+        '<span class="lineup-name">' + esc(e.title) + '<small>' + d.toLocaleDateString('en-NG', { weekday: 'long', timeZone: 'UTC' }) + (e.start ? ' · ' + fmtTime(e.start) : '') + '</small></span>' +
+        '<span class="lineup-go">' + (st === 'full' ? 'Waitlist' : 'Reserve') + ' →</span></a></li>';
+    }).join('');
+    return '<section class="block band" id="lineup" style="padding:48px 0"><div class="wrap"><div class="section-head"><div class="rule">✦</div><h2>' + esc(s.lineupTitle || 'Special Nights') + '</h2><p>Tap a night to reserve your spot. 18+ only, please drink responsibly.</p></div>' +
+      '<div class="lineup' + (s.lineupImage ? ' with-flyer' : '') + '">' +
+      (s.lineupImage ? '<a class="lineup-flyer" href="/events" aria-label="See all events"><img src="' + esc(s.lineupImage) + '" alt="' + esc((s.lineupTitle || 'Special nights') + ' flyer listing every special night') + '" loading="lazy"></a>' : '') +
+      '<ul class="lineup-list">' + rows + '</ul></div></div></section>';
+  }
 
   /* Practical details guests ask before booking. Only shows what the venue has confirmed in Settings. */
   function planStrip() {

@@ -222,3 +222,23 @@ td .sub { color: var(--muted); font-size: .8rem; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 @media print { .side, .toolbar, .mnav-btn, .demo-bar { display: none !important; } .app { display: block; } body { background: #fff; color: #000; } }
 .tag.age-tag { color: var(--gold-light); border-color: var(--gold-deep); margin-left: 6px; }
+
+/* special-night line-up */
+.lineup { display: grid; gap: 22px; align-items: start; }
+.lineup.with-flyer { grid-template-columns: minmax(0, 360px) 1fr; }
+@media (max-width: 800px) { .lineup.with-flyer { grid-template-columns: 1fr; } }
+.lineup-flyer { display: block; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--gold-deep); }
+.lineup-flyer img { width: 100%; height: auto; display: block; }
+.lineup-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lineup-row { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text); background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; min-height: 64px; transition: border-color .2s, transform .15s; }
+.lineup-row:hover { border-color: var(--gold); transform: translateX(3px); }
+.lineup-date { flex: 0 0 58px; text-align: center; background: var(--black); border: 1px solid var(--gold); border-radius: 10px; padding: 5px 0; font-size: .7rem; letter-spacing: .12em; color: var(--muted); line-height: 1.1; }
+.lineup-date b { display: block; font: 700 1.35rem var(--font-head); color: var(--gold-light); letter-spacing: 0; }
+.lineup-name { flex: 1; font-weight: 700; line-height: 1.25; }
+.lineup-name small { display: block; font-weight: 400; color: var(--muted); font-size: .82rem; margin-top: 2px; }
+.lineup-go { color: var(--gold-light); font-weight: 600; font-size: .85rem; white-space: nowrap; }
+
+/* event card with no poster image: styled text banner */
+.event .poster.text { background: radial-gradient(90% 90% at 50% 0, rgba(212, 175, 55, .28), transparent), linear-gradient(160deg, #1c1810, #0a0a0a); display: grid; place-items: center; text-align: center; padding: 26px 18px; }
+.event .poster-title { font: 700 clamp(1.5rem, 5vw, 2rem) var(--font-head); color: var(--gold-light); line-height: 1.15; letter-spacing: .02em; }
+.event .poster-title small { display: block; font: 600 .62rem var(--font-body); letter-spacing: .3em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
