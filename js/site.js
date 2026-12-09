@@ -10,6 +10,8 @@
   /* ---------- helpers ---------- */
   function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3200); }
   const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Shaunz Royale Akure Shebi Junction Ilesha-Owo Express Road');
+  // one or more numbers separated by commas; each becomes its own tap-to-call link
+  const phoneLinks = (p) => String(p || '').split(/[,;]/).map((x) => x.trim()).filter(Boolean).map((x) => '<a href="tel:' + esc(x.replace(/[^\d+]/g, '')) + '">' + esc(x) + '</a>').join(' · ');
   const waLink = (text) => S().whatsapp ? 'https://wa.me/' + SR.normPhone(S().whatsapp) + '?text=' + encodeURIComponent(text) : '';
   function field(id, label, control, o) {
     o = o || {};
@@ -85,7 +87,7 @@
     const s = S();
     return '<div class="card"><ul class="facts">' +
       '<li><span class="k">Address</span><span>' + esc(s.address) + '</span></li>' +
-      (s.phone ? '<li><span class="k">Phone</span><a href="tel:' + esc(s.phone.replace(/\s/g, '')) + '">' + esc(s.phone) + '</a></li>' : '') +
+      (s.phone ? '<li><span class="k">Reservations</span><span>' + phoneLinks(s.phone) + '</span></li>' : '') +
       '<li><span class="k">Hours</span><span>' + (s.hours ? esc(s.hours) : 'Opening times vary by event. Check <a href="/events">Events</a> or book to be sure.') + '</span></li></ul>' +
       '<div class="cta-row" style="margin-top:0"><a class="btn primary" target="_blank" rel="noopener" href="' + mapsUrl + '">Get Directions</a>' +
       (s.whatsapp ? '<a class="btn" target="_blank" rel="noopener" href="' + waLink('Hello Shaunz Royale, ') + '">Chat on WhatsApp</a>' : '') +
@@ -435,7 +437,7 @@
   $('#yr').textContent = new Date().getFullYear();
   function renderFooter() {
     const s = S();
-    $('#ftContact').innerHTML = '<li>' + esc(s.address) + '</li>' + (s.phone ? '<li><a href="tel:' + esc(s.phone.replace(/\s/g, '')) + '">' + esc(s.phone) + '</a></li>' : '') + (s.whatsapp ? '<li><a target="_blank" rel="noopener" href="' + waLink('Hello Shaunz Royale, ') + '">WhatsApp us</a></li>' : '') + (s.email ? '<li><a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></li>' : '') + (s.instagram ? '<li><a target="_blank" rel="noopener" href="' + esc(s.instagram) + '">Instagram</a></li>' : '') + (s.reviewsUrl ? '<li><a target="_blank" rel="noopener" href="' + esc(s.reviewsUrl) + '">Guest reviews</a></li>' : '') + '<li><a target="_blank" rel="noopener" href="' + mapsUrl + '">Directions</a></li>';
+    $('#ftContact').innerHTML = '<li>' + esc(s.address) + '</li>' + (s.phone ? '<li>' + phoneLinks(s.phone) + '</li>' : '') + (s.whatsapp ? '<li><a target="_blank" rel="noopener" href="' + waLink('Hello Shaunz Royale, ') + '">WhatsApp us</a></li>' : '') + (s.email ? '<li><a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></li>' : '') + (s.instagram ? '<li><a target="_blank" rel="noopener" href="' + esc(s.instagram) + '">Instagram</a></li>' : '') + (s.reviewsUrl ? '<li><a target="_blank" rel="noopener" href="' + esc(s.reviewsUrl) + '">Guest reviews</a></li>' : '') + '<li><a target="_blank" rel="noopener" href="' + mapsUrl + '">Directions</a></li>';
     $('#navMenu').hidden = !hasMenu();
   }
   route();
