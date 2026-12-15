@@ -1,1 +1,11 @@
-.github/workflows/keepalive.yml
+name: Keep database awake
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: 'curl -fsS --max-time 30 -X POST "https://ggfrlttfqkhdmbfiimmf.supabase.co/rest/v1/rpc/public_events" -H "apikey: sb_publishable_2yBEIQPrapjzAQB851fAew_NngHOR0w" -H "Content-Type: application/json" -d "{}" -o /dev/null -w "Supabase responded %{http_code}"'
